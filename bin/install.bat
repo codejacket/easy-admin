@@ -7,6 +7,8 @@ echo.
 cd %~dp0
 
 cd ..
-npm install
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+npm install pnpm -g
+pnpm install
 
 pause

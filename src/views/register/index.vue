@@ -1,42 +1,40 @@
-<template>
-  <div class="register">
-    <Copyright class="copyright" />
-  </div>
-</template>
+<script name="Register" setup>
+import modal from '@plugins/modal'
+import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 
-<i18n locale="en" src="./locales/en.json"></i18n>
-<i18n locale="zh" src="./locales/zh.json"></i18n>
+const { t } = useI18n()
+const router = useRouter()
 
-<script>
-import Copyright from '@/components/Copyright'
-export default {
-  name: 'Register',
-  components: { Copyright },
-  mounted() {
-    this.$modal.alert.error(`<font color='red'>${this.$t('systemTipDesc')}</font>`, {
+onMounted(() => {
+  modal.alert
+    .error(`<font color='red'>${t('systemTip')}</font>`, {
       dangerouslyUseHTMLString: true,
       showClose: false,
-    }).then(() => {
-      this.$router.push("/login")
-    }).catch(() => { })
-  }
-}
+    })
+    .then(() => {
+      router.push('/login')
+    })
+    .catch(() => {})
+})
 </script>
 
-<style lang="scss" scoped>
-  .register {
-    width: 100vw;
-    height: 100vh;
-    background-image: url("@/assets/img/login-background.jpg");
-    background-size: cover;
-    position: relative;
+<template>
+  <div class="register-page"></div>
+</template>
 
-    .copyright {
-      color: #999;
-      position: absolute;
-      left: 50%;
-      bottom: 16px;
-      transform: translateX(-50%);
-    }
-  }
+<i18n src="./locales/en.json" locale="en" />
+<i18n src="./locales/zh-CN.json" locale="zh-CN" />
+
+<style lang="scss" scoped>
+.register-page {
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(
+    65% 52% at 50% 55%,
+    hsl(var(--el-color-primary-h) 84% 58% / 40%) 0,
+    hsl(calc(var(--el-color-primary-h) + 10) 80% 50% / 30.2%) 50%,
+    #09090b00
+  );
+}
 </style>

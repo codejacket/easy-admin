@@ -1,40 +1,40 @@
-<template>
-    <el-menu :default-active="$route.path" :collapse="collapse" :unique-opened="sidebar.uniqueOpened">
-        <template v-for="route in data" :key="route.path">
-            <MenuItem  :item="route" v-show="route.meta && !route.meta.hidden">
-                <template #default="{ meta }">
-                    <slot :meta="meta" />
-                </template>
-            </MenuItem>
-        </template>
-    </el-menu>
-</template>
+<script name="Menu" setup>
+import { useAppStoreRefs } from '@store/app'
+import { useSettingsStoreRefs } from '@store/settings'
+import MenuItem from './menu-item'
 
-<script>
-import { useAppStore } from '@store/app'
-import { useSettingsStore } from '@store/settings'
-import { mapState } from 'pinia'
+const props = defineProps({
+  data: {
+    type: Array,
+    default: [],
+  },
+})
 
-import MenuItem from "./MenuItem"
-
-export default {
-    name: 'Menu',
-    components: { MenuItem },
-    props: {
-        data: {
-            type: Array,
-            default: []
-        }
-    },
-    computed: {
-        ...mapState(useAppStore, ["collapse"]),
-        ...mapState(useSettingsStore, ["sidebar"])
-    }
-}
+const { collapse } = useAppStoreRefs()
+const { sidebar } = useSettingsStoreRefs()
 </script>
 
-<style lang="scss" scoped>
-.el-menu {
-    width: v-bind('sidebar.width + "px"');
-}
-</style>
+<template>
+  <el-menu
+    :default-active="$route.path"
+    :collapse="collapse"
+    :unique-opened="sidebar.uniqueOpened"
+    :collapse-transition="false"
+  >
+    <template
+      v-for="route in data.filter(route => route.meta && !route.meta.hidden)"
+      :key="route.path"
+    >
+      <MenuItem :item="route">
+        <template #default="{ meta }">
+          <slot :meta="meta">
+            <div>
+              <e-icon class="mr-6px" :icon="meta.icon" />
+            </div>
+            <span>{{ meta.title }}</span>
+          </slot>
+        </template>
+      </MenuItem>
+    </template>
+  </el-menu>
+</template>

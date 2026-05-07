@@ -7,6 +7,6 @@ echo.
 cd %~dp0
 
 cd ..
-npm run dev
+pnpm dev
 
 pause

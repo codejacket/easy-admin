@@ -1,62 +1,71 @@
-import { createApp } from 'vue'
 import App from '@/App.vue'
-import store from '@/store'
-import router from '@/router'
-import utils from '@/utils'
-import plugins from '@/plugins'
 import directive from '@/directive'
-import { createMetaManager } from 'vue-meta'
 import i18n from '@/locales'
+import plugins from '@/plugins'
+import router from '@/router'
+import store from '@/store'
+import { createHead } from '@unhead/vue/client'
+import { createApp } from 'vue'
 
-// UI组件库
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
 import 'element-plus/theme-chalk/dark/css-vars.css'
 
-import '@/assets/styles/index.scss'
-import '@/utils/console'
-import '@/assets/svg'
+import '@/assets/style/index.scss'
+import '@/assets/svg/index.js'
+import 'virtual:uno.css'
 
-// 全局组件
-import SvgIcon from '@/components/SvgIcon'
-import QueryForm from '@/components/QueryForm'
-import TableToolbar from '@/components/TableToolbar'
-import EasyForm from '@/components/EasyForm'
-import EasyTable from '@/components/EasyTable'
-import EasyTablePro from '@/components/EasyTablePro'
-import EasyDialog from '@/components/EasyDialog'
-import EasyDrawer from '@/components/EasyDrawer'
-import EasyColorPicker from '@/components/EasyColorPicker'
-import EasyButton from '@/components/EasyButton'
-import Pagination from '@/components/Pagination'
-import BackTop from '@/components/BackTop'
-import JsonViewer from 'vue-json-viewer'
+import EButton from '@/components/e-button'
+import EButtonGroup from '@/components/e-button-group'
+import ECol from '@/components/e-col'
+import EColorPicker from '@/components/e-color-picker'
+import EContextMenu from '@/components/e-context-menu'
+import EDialog from '@/components/e-dialog'
+import EDrawer from '@/components/e-drawer'
+import EFlex from '@/components/e-flex'
+import EForm from '@/components/e-form'
+import EFormItem from '@/components/e-form-item'
+import EIcon from '@/components/e-icon'
+import EPagination from '@/components/e-pagination'
+import ERenderSlot from '@/components/e-render-slot'
+import ERenderer from '@/components/e-renderer'
+import ERow from '@/components/e-row'
+import ETable from '@/components/e-table'
+import ETableColumn from '@/components/e-table-column'
+import QueryForm from '@/components/query-form'
+import TablePage from '@/components/table-page'
+import TableToolbar from '@/components/table-toolbar'
+
 const app = createApp(App)
+const head = createHead()
 
-// 禁用生产提示信息
-app.config.productionTip = false
+app.use(directive)
+app.use(i18n)
+app.use(plugins)
+app.use(router)
+app.use(store)
+app.use(head)
+app.use(ElementPlus)
 
-app.component(SvgIcon.name || 'SvgIcon', SvgIcon)
+app.component(EButton.name || 'EButton', EButton)
+app.component(EButtonGroup.name || 'EButtonGroup', EButtonGroup)
+app.component(ECol.name || 'ECol', ECol)
+app.component(EColorPicker.name || 'EColorPicker', EColorPicker)
+app.component(EContextMenu.name || 'EContextMenu', EContextMenu)
+app.component(EDialog.name || 'EDialog', EDialog)
+app.component(EDrawer.name || 'EDrawer', EDrawer)
+app.component(EFlex.name || 'EFlex', EFlex)
+app.component(EForm.name || 'EForm', EForm)
+app.component(EFormItem.name || 'EFormItem', EFormItem)
+app.component(EIcon.name || 'EIcon', EIcon)
+app.component(EPagination.name || 'EPagination', EPagination)
+app.component(ERenderSlot.name || 'ERenderSlot', ERenderSlot)
+app.component(ERenderer.name || 'ERenderer', ERenderer)
+app.component(ERow.name || 'ERow', ERow)
+app.component(ETable.name || 'ETable', ETable)
+app.component(ETableColumn.name || 'ETableColumn', ETableColumn)
 app.component(QueryForm.name || 'QueryForm', QueryForm)
 app.component(TableToolbar.name || 'TableToolbar', TableToolbar)
-app.component(EasyForm.name || 'EasyForm', EasyForm)
-app.component(EasyTable.name || 'EasyTable', EasyTable)
-app.component(EasyTablePro.name || 'EasyTablePro', EasyTablePro)
-app.component(EasyDialog.name || 'EasyDialog', EasyDialog)
-app.component(EasyDrawer.name || 'EasyDrawer', EasyDrawer)
-app.component(EasyColorPicker.name || 'EasyColorPicker', EasyColorPicker)
-app.component(EasyButton.name || 'EasyButton', EasyButton)
-app.component(Pagination.name || 'Pagination', Pagination)
-app.component(BackTop.name || 'BackTop', BackTop)
-app.component('JsonViewer', JsonViewer)
-
-app.use(store)
-app.use(router)
-app.use(utils)
-app.use(plugins)
-app.use(directive)
-app.use(createMetaManager(false, { meta: { tag: 'meta', nameless: true } }))
-app.use(i18n)
-app.use(ElementPlus)
+app.component(TablePage.name || 'TablePage', TablePage)
 
 app.mount('#app')
