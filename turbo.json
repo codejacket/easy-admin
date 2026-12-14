@@ -1,0 +1,11 @@
+{
+  "$schema": "https://turbo.net.cn/schema.json",
+  "tasks": {
+    "dev": {
+      "dependsOn": [],
+      "outputs": [],
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

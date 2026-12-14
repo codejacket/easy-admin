@@ -1,0 +1,14 @@
+.el-container {
+  .el-header {
+    padding: 0;
+  }
+
+  .el-main {
+    padding: 0;
+  }
+}
+
+.el-card {
+  --el-card-bg-color: var(--card-bg) !important;
+  --el-card-border-radius: 6px !important;
+}

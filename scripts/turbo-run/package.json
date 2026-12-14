@@ -1,0 +1,33 @@
+{
+  "name": "@easy/turbo-run",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "bin": {
+    "turbo-run": "./bin/turbo-run.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./src/index.ts",
+  "module": "./dist/index.mjs",
+  "exports": {
+    ".": {
+      "default": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "stub": "pnpm unbuild --stub"
+  },
+  "dependencies": {
+    "@clack/prompts": "catalog:",
+    "@easy/node-utils": "workspace:*",
+    "cac": "catalog:",
+    "consola": "catalog:",
+    "execa": "catalog:"
+  }
+}

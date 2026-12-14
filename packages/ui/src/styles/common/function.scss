@@ -1,0 +1,46 @@
+@use './config';
+@use 'sass:meta';
+@use 'sass:string';
+
+// BEM support Func
+@function selector-to-string($selector) {
+  $selector: meta.inspect($selector);
+  $selector: string.slice($selector, 2, -2);
+
+  @return $selector;
+}
+
+@function contains-modifier($selector) {
+  $selector: selector-to-string($selector);
+
+  @if string.index($selector, config.$modifier-separator) {
+    @return true;
+  }
+
+  @return false;
+}
+
+@function contain-when-flag($selector) {
+  $selector: selector-to-string($selector);
+
+  @if string.index($selector, '.' + config.$state-prefix) {
+    @return true;
+  }
+
+  @return false;
+}
+
+@function contain-pseudo-class($selector) {
+  $selector: selector-to-string($selector);
+
+  @if string.index($selector, ':') {
+    @return true;
+  }
+
+  @return false;
+}
+
+@function hit-all-special-nest-rule($selector) {
+  @return contains-modifier($selector) or contain-when-flag($selector) or
+    contain-pseudo-class($selector);
+}

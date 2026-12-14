@@ -1,0 +1,20 @@
+{
+  "name": "@easy/tsconfig",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "files": [
+    "base.json",
+    "library.json",
+    "node.json",
+    "web-app.json",
+    "web.json"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "dependencies": {
+    "vite": "catalog:"
+  }
+}

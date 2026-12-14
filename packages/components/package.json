@@ -1,0 +1,31 @@
+{
+  "name": "@easy/components",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "dependencies": {
+    "@easy/composables": "workspace:*",
+    "@easy/locales": "workspace:*",
+    "@easy/ui": "workspace:*",
+    "@easy/utils": "workspace:*",
+    "@vueuse/core": "catalog:",
+    "lodash-es": "catalog:",
+    "vue": "catalog:",
+    "vue-i18n": "catalog:"
+  },
+  "devDependencies": {
+    "@easy/tsconfig": "workspace:*",
+    "@easy/types": "workspace:*",
+    "@types/lodash-es": "catalog:"
+  }
+}

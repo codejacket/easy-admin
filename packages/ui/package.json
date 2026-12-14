@@ -1,0 +1,50 @@
+{
+  "name": "@easy/ui",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./element-plus": {
+      "types": "./src/element-plus.ts",
+      "default": "./src/element-plus.ts"
+    },
+    "./styles": "./src/styles/index.scss",
+    "./locales/*": "./src/locales/langs/*",
+    "./resolver": "./src/resolver.ts"
+  },
+  "dependencies": {
+    "@iconify/vue": "catalog:",
+    "colord": "catalog:",
+    "vue-draggable-plus": "catalog:"
+  },
+  "devDependencies": {
+    "@easy/tsconfig": "workspace:",
+    "@easy/types": "workspace:*",
+    "@types/lodash-es": "catalog:",
+    "@types/node": "catalog:",
+    "@vue/test-utils": "catalog:",
+    "unplugin-vue-components": "catalog:"
+  },
+  "peerDependencies": {
+    "@vueuse/core": "catalog:",
+    "element-plus": "catalog:",
+    "lodash-es": "catalog:",
+    "vue": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "unplugin-auto-import": {
+      "optional": true
+    },
+    "unplugin-vue-components": {
+      "optional": true
+    }
+  }
+}

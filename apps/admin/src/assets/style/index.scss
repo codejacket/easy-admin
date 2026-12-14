@@ -1,0 +1,64 @@
+@use './element-plus';
+@use './tabs';
+@use './transition';
+@use './variables';
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2147483646;
+}
+
+.dark::view-transition-old(root) {
+  z-index: 2147483646;
+}
+
+.dark::view-transition-new(root) {
+  z-index: 1;
+}
+
+.gray {
+  filter: grayscale(100%);
+}
+
+.color-weak {
+  filter: invert(80%);
+}
+
+.handle-drag {
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:hover {
+    color: var(--el-color-primary);
+  }
+}
+
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-card {
+  background: var(--card-bg);
+  border: 1px solid var(--el-border-color-light);
+  border-radius: 6px;
+}

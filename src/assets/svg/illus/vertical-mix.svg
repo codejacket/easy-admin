@@ -1,6 +1,0 @@
- <svg viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg">
-    <rect x="60" y="60" rx="30" width="80" height="520" fill="var(--el-color-primary-light-5)" />
-    <rect x="200" y="60" rx="30" width="160" height="520" fill="var(--el-color-primary-light-5)" />
-    <rect x="420" y="60" rx="30" width="480" height="160" fill="var(--el-color-primary-light-3)" />
-    <rect x="420" y="280" rx="30" width="480" height="300" fill="var(--el-color-primary-light-7)" />
-</svg>

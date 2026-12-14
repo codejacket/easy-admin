@@ -1,0 +1,44 @@
+{
+  "name": "@easy/vite-config",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "scripts": {
+    "stub": "pnpm unbuild --stub"
+  },
+  "dependencies": {
+    "@easy/node-utils": "workspace:*",
+    "@intlify/unplugin-vue-i18n": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "@vitejs/plugin-vue-jsx": "catalog:",
+    "vite-plugin-env-parse": "catalog:",
+    "vite-plugin-inspect": "catalog:",
+    "vite-plugin-vue-devtools": "catalog:",
+    "vite-plugin-vue-setup-extend": "catalog:"
+  },
+  "devDependencies": {
+    "@easy/iconify": "workspace:*",
+    "rollup-plugin-visualizer": "catalog:",
+    "unplugin-auto-import": "catalog:",
+    "unplugin-dts": "catalog:",
+    "unplugin-vue-components": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-mock-dev-server": "catalog:",
+    "vite-plugin-pwa": "catalog:"
+  }
+}

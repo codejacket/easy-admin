@@ -1,0 +1,30 @@
+{
+  "name": "@easy/iconify",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.mjs"
+    },
+    "./virtual": "./src/virtual.d.ts"
+  },
+  "scripts": {
+    "stub": "pnpm unbuild --stub"
+  },
+  "dependencies": {
+    "@iconify/utils": "catalog:",
+    "@iconify/vue": "catalog:"
+  },
+  "devDependencies": {
+    "@easy/node-utils": "workspace:*",
+    "@easy/tsconfig": "workspace:*",
+    "vite": "catalog:"
+  }
+}

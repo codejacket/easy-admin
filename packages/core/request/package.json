@@ -1,0 +1,54 @@
+{
+  "name": "@easy/request",
+  "version": "1.0.0",
+  "description": "通用 HTTP 请求封装：适配器可插拔，框架无关，内建鉴权、防重复提交、取消、重试、双 Token 刷新、SSE 订阅等能力。",
+  "keywords": [
+    "alova",
+    "axios",
+    "eventsource",
+    "http",
+    "request",
+    "sse"
+  ],
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "sideEffects": [],
+  "main": "index.js",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./interceptors": {
+      "types": "./src/interceptors/index.ts",
+      "default": "./src/interceptors/index.ts"
+    }
+  },
+  "dependencies": {
+    "@easy/constants": "workspace:*",
+    "@easy/utils": "workspace:*",
+    "@microsoft/fetch-event-source": "catalog:",
+    "lodash-es": "catalog:",
+    "qs": "catalog:"
+  },
+  "devDependencies": {
+    "@easy/tsconfig": "workspace:",
+    "@easy/types": "workspace:*",
+    "@types/lodash-es": "catalog:",
+    "@types/qs": "catalog:",
+    "axios": "catalog:"
+  },
+  "peerDependencies": {
+    "@microsoft/fetch-event-source": "catalog:",
+    "axios": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "axios": {
+      "optional": true
+    },
+    "@microsoft/fetch-event-source": {
+      "optional": true
+    }
+  }
+}

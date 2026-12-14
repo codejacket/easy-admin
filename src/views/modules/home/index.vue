@@ -1,7 +1,0 @@
-<script name="Home" setup></script>
-
-<template>
-  <div class="m-5"></div>
-</template>
-
-<style lang="scss" scoped></style>

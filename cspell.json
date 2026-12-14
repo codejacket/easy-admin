@@ -1,0 +1,31 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "language": "en,en-US,npm",
+  "allowCompoundWords": true,
+  "words": [
+    "iconify",
+    "katex",
+    "pinia",
+    "alova",
+    "unocss",
+    "vueuse",
+    "vnode",
+    "echarts",
+    "dedup",
+    "editer",
+    "hsoj"
+  ],
+  "ignorePaths": [
+    "**/*-dist/**",
+    "**/*.log",
+    "**/*.spec.ts",
+    "**/*.test.ts",
+    "**/__tests__/**",
+    "**/dist/**",
+    "**/icons/**",
+    "**/node_modules/**",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml"
+  ]
+}

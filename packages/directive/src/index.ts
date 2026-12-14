@@ -1,0 +1,5 @@
+export { default as vDebounce } from './debounce'
+export { default as vHighlight } from './highlight'
+export { default as vKatex } from './katex'
+export { default as vSlideIn } from './slide-in'
+export { default as vThrottle } from './throttle'

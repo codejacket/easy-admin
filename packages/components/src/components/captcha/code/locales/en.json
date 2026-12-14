@@ -1,0 +1,5 @@
+{
+  "placeholder": "Please enter the captcha",
+  "resend-captcha": "After {time}s seconds",
+  "get-captcha": "Get captcha"
+}
